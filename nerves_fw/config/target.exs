@@ -158,7 +158,7 @@ config :mdns_lite,
   ]
 
 config :nerves_hub_link,
-  connect: true,
+  connect: false,
   host: URI.parse(System.fetch_env!("NERVES_HUB_DEVICES_URI")).host,
   remote_iex: true,
   shared_secret: [
@@ -205,6 +205,14 @@ if System.get_env("LOKI_URL") do
     username: System.fetch_env!("LOKI_USERNAME"),
     password: System.fetch_env!("LOKI_PASSWORD")
 end
+
+# TTN (The Things Network) MQTT credentials
+# Never commit real credentials — use Nerves.Runtime secrets or env vars
+config :ex_nvr, :ttn,
+  host: "eu1.cloud.thethings.network",  # or nam1 / au1
+  port: 1883,                            # 8883 for TLS
+  app_id: "evercam-weather-station",
+  api_key: System.fetch_env!("TTN_API_KEY")
 
 # Import target specific config. This must remain at the bottom
 # of this file so it overrides the configuration defined above.

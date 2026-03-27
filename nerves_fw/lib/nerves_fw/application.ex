@@ -13,7 +13,8 @@ defmodule ExNVR.Nerves.Application do
 
     children =
       [{Phoenix.PubSub, name: ExNVR.Nerves.PubSub}, {ExNVR.Nerves.SystemSettings, []}] ++
-        children(target())
+        children(target()) ++
+        [ExNVR.TTN.Client]
 
     ExNVR.Release.migrate()
 

@@ -1,0 +1,11 @@
+config = Application.get_env(:ex_nvr_fw, :ttn)
+
+Tortoise311.Connection.start_link([
+  client_id: :ttn_test,
+  server: {Tortoise311.Transport.Tcp, host: 'eu1.cloud.thethings.network', port: 1883},
+  user_name: "#{config[:app_id]}@ttn",
+  password: config[:api_key],
+  handler: {Tortoise311.Handler.Logger, []}
+])
+
+
